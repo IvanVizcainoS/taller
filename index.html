@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Planes de Internet</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #e6f7ff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .container {
+            text-align: center;
+            background-color: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+            max-width: 450px;
+        }
+        .basico { color: #2e8b57; }
+        .estandar { color: #1e90ff; }
+        .premium { color: #9932cc; }
+        .descuento { color: green; font-weight: bold; }
+        .total { font-size: 1.2em; font-weight: bold; margin-top: 10px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <script>
+            let nombre = prompt("Digite el nombre del cliente");
+            let planInput = prompt("Seleccione el tipo de plan:\n1 → Básico (10 Mbps)\n2 → Estándar (50 Mbps)\n3 → Premium (100 Mbps)");
+            let mesesInput = prompt("Digite el número de meses que desea contratar");
+
+            let plan = parseInt(planInput);
+            let meses = parseInt(mesesInput);
+
+            let valorMensual = 0;
+            let nombrePlan = "";
+            let claseColor = "";
+
+            switch (plan) {
+                case 1:
+                    valorMensual = 40000;
+                    nombrePlan = "Básico (10 Mbps)";
+                    claseColor = "basico";
+                    break;
+                case 2:
+                    valorMensual = 70000;
+                    nombrePlan = "Estándar (50 Mbps)";
+                    claseColor = "estandar";
+                    break;
+                case 3:
+                    valorMensual = 100000;
+                    nombrePlan = "Premium (100 Mbps)";
+                    claseColor = "premium";
+                    break;
+                default:
+                    console.log("Error: Plan no válido.");
+                    document.write("<p class='estandar'>Error: Plan no válido. Por favor, seleccione 1, 2 o 3.</p>");
+                    break;
+            }
+
+            if (valorMensual > 0 && meses > 0) {
+                let subtotal = valorMensual * meses;
+                let descuento = 0;
+                let textoDescuento = "Ninguno";
+
+                if (meses >= 12) {
+                    descuento = 0.20;
+                    textoDescuento = "20% (por 12 o más meses)";
+                } else if (meses >= 6) {
+                    descuento = 0.10;
+                    textoDescuento = "10% (por 6 o más meses)";
+                }
+
+                let valorDescuento = subtotal * descuento;
+                let totalPagar = subtotal - valorDescuento;
+
+                console.log("Cliente: " + nombre + ", Plan: " + nombrePlan + ", Valor mensual: $" + valorMensual + ", Meses: " + meses + ", Descuento: " + textoDescuento + ", Total a pagar: $" + totalPagar);
+                document.write("<p class='" + claseColor + "'>Cliente: " + nombre + "<br>Plan: " + nombrePlan + "<br>Valor mensual: $" + valorMensual + "<br>Meses contratados: " + meses + "<br><span class='descuento'>Descuento aplicado: " + textoDescuento + "</span><br><span class='total'>Total a pagar: $" + totalPagar + "</span></p>");
+            } else if (valorMensual > 0) {
+                console.log("Error: Número de meses no válido.");
+                document.write("<p class='estandar'>Error: Número de meses no válido. Por favor, ingrese un número mayor a 0.</p>");
+            }
+        </script>
+    </div>
+</body>
+</html>
